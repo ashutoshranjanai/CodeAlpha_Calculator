@@ -1,63 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeAlpha - Calculator</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="calculator">
 
-    <main class="calculator">
-        <header class="header">
-            <div class="brand">
-                <span class="brand-icon">C</span>
-                <div>
-                    <h2>Calculator</h2>
-                    <p>CODEALPHA PROJECT</p>
-                </div>
-            </div>
-            <span class="status">● ONLINE</span>
-        </header>
+    <!-- Theme switcher -->
+    <header class="top-bar">
+      <div class="theme-switch">
+        <button class="theme-btn" data-theme-value="dark" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+        <button class="theme-btn" data-theme-value="light" aria-label="Light theme">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
 
-        <section class="display">
-            <div class="previous" id="previous"></div>
-            <div class="current" id="current">0</div>
-        </section>
+    <!-- Display -->
+    <section class="screen">
+      <div id="expression" class="expression"></div>
+      <div id="result" class="result">0</div>
+    </section>
 
-        <section class="buttons">
-            <button class="function" data-action="clear">AC</button>
-            <button class="function" data-action="delete">DEL</button>
-            <button class="function" data-action="percent">%</button>
-            <button class="operator" data-operator="/">÷</button>
+    <!-- Buttons -->
+    <section class="keys">
+      <button class="btn fn" data-key="Clear">AC</button>
+      <button class="btn fn" data-key="sign">+/-</button>
+      <button class="btn fn" data-key="Backspace">&larr;</button>
+      <button class="btn op" data-key="/">/</button>
 
-            <button data-number="7">7</button>
-            <button data-number="8">8</button>
-            <button data-number="9">9</button>
-            <button class="operator" data-operator="*">×</button>
+      <button class="btn" data-key="7">7</button>
+      <button class="btn" data-key="8">8</button>
+      <button class="btn" data-key="9">9</button>
+      <button class="btn op" data-key="*">&times;</button>
 
-            <button data-number="4">4</button>
-            <button data-number="5">5</button>
-            <button data-number="6">6</button>
-            <button class="operator" data-operator="-">−</button>
+      <button class="btn" data-key="4">4</button>
+      <button class="btn" data-key="5">5</button>
+      <button class="btn" data-key="6">6</button>
+      <button class="btn op" data-key="-">&minus;</button>
 
-            <button data-number="1">1</button>
-            <button data-number="2">2</button>
-            <button data-number="3">3</button>
-            <button class="operator" data-operator="+">+</button>
+      <button class="btn" data-key="1">1</button>
+      <button class="btn" data-key="2">2</button>
+      <button class="btn" data-key="3">3</button>
+      <button class="btn op" data-key="+">+</button>
 
-            <button class="function" data-action="sign">+/−</button>
-            <button data-number="0">0</button>
-            <button data-action="decimal">.</button>
-            <button class="equals" data-action="equals">=</button>
-        </section>
+      <button class="btn zero" data-key="0">0</button>
+      <button class="btn" data-key=".">.</button>
+      <button class="btn op" data-key="=">=</button>
+    </section>
 
-        <footer>
-            <p>Designed & Developed by <strong>Ashutosh Ranjan Singh</strong></p>
-            <span>CodeAlpha Frontend Development Internship</span>
-        </footer>
-    </main>
+  </main>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
